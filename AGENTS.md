@@ -7,7 +7,7 @@ Hesap Kitap, ev arkadaşları ve seyahat grupları için gider bölüşme ve bor
 Ayrıntılar: `docs/01_PRD.md` (gereksinimler) ve `docs/02_ARCHITECTURE.md` (mimari, ERD, API, ADR).
 
 ## Teknoloji Yığını
-Python 3.11, FastAPI, SQLAlchemy, Pydantic, PostgreSQL, HTML/CSS/JavaScript (Jinja2 şablonları), Pytest, Ruff, Docker, GitHub Actions.
+Python 3.12, FastAPI, SQLAlchemy, Pydantic, PostgreSQL, HTML/CSS/JavaScript (Jinja2 şablonları), Pytest, Ruff, Docker, GitHub Actions.
 
 ## Klasör Düzeni
 ```
