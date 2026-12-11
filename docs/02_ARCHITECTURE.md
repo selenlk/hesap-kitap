@@ -4,7 +4,7 @@
 > **Sürüm:** MVP  
 > **Mimari:** Katmanlı Mimari (Layered Architecture)
 
-## 1. Sistem Mimarisi
+## Sistem Mimarisi
 
 Hesap Kitap, kullanıcıların ortak harcamalarını kaydedebildiği, giderleri bölüştürebildiği ve borçlarını en az sayıda transferle kapatabildiği bir web uygulamasıdır.
 
@@ -49,7 +49,7 @@ graph TD
 | Container | Docker | Uygulamanın paketlenmesi |
 | CI/CD | GitHub Actions | Otomatik test ve kontrol süreçleri |
 
-## 2. Veritabanı Tasarımı (ERD)
+## Veritabanı Şeması (ERD)
 
 Uygulamanın verileri ilişkisel veritabanında saklanacaktır.
 
@@ -141,6 +141,7 @@ erDiagram
         string description
         int amount_cents
         date expense_date
+        datetime created_at
     }
 
     EXPENSE_SHARES {
@@ -170,7 +171,7 @@ erDiagram
 - Hesaplaşma kayıtlarında ödemeyi yapan ve ödemeyi alan üyeler ayrı ayrı tutulacaktır.
 - Harcama paylarının toplamı, ilgili harcamanın toplam tutarına eşit olmalıdır.
 
-## 3. API Tasarımı
+## API Özeti
 
 Backend tarafında REST API mimarisi kullanılacaktır.
 
@@ -204,8 +205,8 @@ API, FastAPI ile geliştirilecek ve JSON formatında veri alışverişi yapacakt
 | POST | /groups/{group_id}/expenses | Yeni harcama ekler. |
 | GET | /groups/{group_id}/expenses | Grup harcamalarını listeler. |
 | GET | /expenses/{expense_id} | Harcama detaylarını getirir. |
-| PATCH | /expenses/{expense_id} | Harcamayı günceller. |
-| DELETE | /expenses/{expense_id} | Harcamayı siler. |
+| PATCH | /expenses/{expense_id} | Harcamayı günceller. *(Opsiyonel, zaman kalırsa)* |
+| DELETE | /expenses/{expense_id} | Harcamayı siler. *(Opsiyonel, zaman kalırsa)* |
 
 ### 3.5 Bakiye ve hesaplaşma işlemleri
 
@@ -225,7 +226,7 @@ API, FastAPI ile geliştirilecek ve JSON formatında veri alışverişi yapacakt
 - Borçtan fazla ödeme kaydı oluşturulamayacaktır.
 - Olmayan grup ve harcamalar için uygun hata yanıtı döndürülecektir.
 
-## 4. Temel İş Mantığı
+## Temel İş Mantığı
 
 ### 4.1 Para hesaplama
 
@@ -277,7 +278,7 @@ Algoritma:
 4. Önerilen transferler oluşturulur.
 5. Bütün bakiyelerin sıfırlanması kontrol edilir.
 
-MVP'de küçük gruplara uygun, minimum transfer sayısını hedefleyen kesin sonuçlu bir algoritma kullanılacaktır.
+MVP'de açgözlü (greedy) yöntem kullanılacaktır: her adımda en çok borçlu olan ile en çok alacaklı olan eşleştirilir. Bu yöntem *n* kişilik bir grupta en fazla *n−1* transfer üretir ve küçük gruplarda pratikte çok iyi sonuç verir; ancak her durumda mutlak minimum transfer sayısını garanti etmez (mutlak minimum problemi hesaplama açısından zordur). Bu sınırlama Bilinen Kısıtlar bölümünde (`docs/04_TEST_REPORT.md`) belirtilecektir.
 
 ### 4.5 Ödeme kaydı
 
@@ -287,7 +288,7 @@ Bir üye borcunu ödediğinde hesaplaşma kaydı oluşturulur.
 
 Başarılı ödeme sonrasında ilgili üyelerin net bakiyeleri yeniden hesaplanır.
 
-## 5. Mimari Karar Kayıtları (ADR)
+## Mimari Kararlar (ADR)
 
 ### ADR-01: FastAPI Kullanılması
 
@@ -331,7 +332,13 @@ Başarılı ödeme sonrasında ilgili üyelerin net bakiyeleri yeniden hesaplan�
 - **Karar:** İlk sürümde kullanıcı girişi ve şifre sistemi bulunmayacaktır.
 - **Gerekçe:** Geliştirme süresinin temel gider bölüşme özelliklerine ayrılması.
 
-## 6. Hata Yönetimi
+### ADR-08: Borç Sadeleştirmede Açgözlü (Greedy) Algoritma
+
+- **Bağlam:** Mutlak minimum transfer sayısını bulmak hesaplama açısından zor bir problemdir ve MVP süresi kısıtlıdır.
+- **Karar:** En çok borçlu ile en çok alacaklıyı eşleştiren açgözlü algoritma kullanılacaktır.
+- **Gerekçe:** Basit, test edilmesi kolay ve *n* kişilik grupta en fazla *n−1* transfer garantisi veriyor; küçük gruplar için yeterlidir.
+
+## Hata Yönetimi
 
 API yanıtlarında uygun HTTP durum kodları kullanılacaktır.
 
@@ -347,7 +354,7 @@ API yanıtlarında uygun HTTP durum kodları kullanılacaktır.
 
 Uygulamada temel hata loglama mekanizması bulunacaktır.
 
-## 7. Dağıtım ve CI/CD
+## Dağıtım ve CI/CD
 
 Uygulama Docker kullanılarak paketlenecektir.
 
@@ -363,7 +370,7 @@ Planlanan süreç:
 
 Uygulama uygun bir platformda canlıya alınacaktır.
 
-## 8. Güvenlik ve Kapsam Sınırları
+## Güvenlik ve Kapsam Sınırları
 
 MVP sürümünde kullanıcı üyeliği ve kimlik doğrulama bulunmayacaktır.
 
