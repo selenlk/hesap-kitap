@@ -1,6 +1,16 @@
-# Örnek Python/FastAPI Dockerfile (Kendi teknoloji yığınınıza göre güncelleyin)
-FROM python:3.11-slim
+FROM python:3.12-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
 WORKDIR /app
-COPY . .
-# RUN pip install -r requirements.txt
-# CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY src ./src
+
+EXPOSE 8000
+
+# Bulut platformları PORT değişkenini verir; yoksa 8000 kullanılır.
+CMD ["sh", "-c", "uvicorn src.main:app --host 0.0.0.0 --port ${PORT:-8000}"]

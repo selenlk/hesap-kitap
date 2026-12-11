@@ -23,7 +23,7 @@ Ortak harcamalar (market, fatura, kira, tatil masrafı) farklı kişiler tarafı
 > Ücretsiz bulut platformlarında uygulama bir süre kullanılmayınca uyku moduna geçebilir, ilk açılış 30-60 saniye sürebilir.
 
 ## Teknolojiler
-Python 3.11 · FastAPI · SQLAlchemy · Pydantic · PostgreSQL · HTML/CSS/JavaScript · Pytest · Ruff · Docker · GitHub Actions
+Python 3.12 · FastAPI · SQLAlchemy · Pydantic · PostgreSQL · HTML/CSS/JavaScript · Pytest · Ruff · Docker · GitHub Actions
 
 ## Kurulum ve Çalıştırma
 
