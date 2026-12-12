@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <title>Hesap Kitap</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Hesap Kitap ana sayfa">
+        <span class="brand-mark" aria-hidden="true">₺</span>
+        <span>hesap<span class="brand-accent">kitap</span></span>
+      </a>
+      <p>Ortak harcamalar, net hesaplar.</p>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <p class="eyebrow">Grup gider takibi</p>
+        <h1>Hesaplar artık kolay.</h1>
+        <p>Grubunu seç, harcamaları ekle ve kimin kime ne ödeyeceğini gör.</p>
+      </section>
+
+      <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
+      <div id="error" class="notice notice-error" role="alert" hidden></div>
+
+      <section class="panel group-panel" aria-labelledby="group-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Başlangıç</p>
+            <h2 id="group-title">Grubun</h2>
+          </div>
+        </div>
+        <form id="group-form" class="inline-form">
+          <label class="field grow">
+            <span>Yeni grup adı</span>
+            <input id="group-name" name="name" maxlength="100" required placeholder="Örn. Kadıköy evi">
+          </label>
+          <button class="button button-primary" type="submit">Grup oluştur</button>
+        </form>
+        <label class="field group-select-field">
+          <span>Mevcut gruplar</span>
+          <select id="group-select">
+            <option value="">Grup seçin</option>
+          </select>
+        </label>
+      </section>
+
+      <div id="workspace" hidden>
+        <section class="panel" aria-labelledby="members-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Birlikte takip edin</p>
+              <h2 id="members-title">Üyeler</h2>
+            </div>
+          </div>
+          <form id="member-form" class="inline-form">
+            <label class="field grow">
+              <span>Üye adı</span>
+              <input id="member-name" maxlength="100" required placeholder="Örn. Deniz">
+            </label>
+            <button class="button button-secondary" type="submit">Üye ekle</button>
+          </form>
+          <ul id="member-list" class="member-list"></ul>
+        </section>
+
+        <section class="panel" aria-labelledby="expense-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Yeni kayıt</p>
+              <h2 id="expense-title">Harcama ekle</h2>
+            </div>
+          </div>
+          <form id="expense-form">
+            <div class="form-grid">
+              <label class="field span-two">
+                <span>Açıklama</span>
+                <input id="expense-description" maxlength="200" required placeholder="Örn. Market alışverişi">
+              </label>
+              <label class="field">
+                <span>Tutar (₺)</span>
+                <input id="expense-amount" inputmode="decimal" required placeholder="150,75">
+              </label>
+              <label class="field">
+                <span>Ödeyen</span>
+                <select id="expense-payer" required></select>
+              </label>
+            </div>
+            <fieldset class="split-fieldset">
+              <legend>Bölüşme yöntemi</legend>
+              <div class="radio-row">
+                <label class="radio-choice">
+                  <input type="radio" name="split-type" value="equal" checked>
+                  <span>Eşit böl</span>
+                </label>
+                <label class="radio-choice">
+                  <input type="radio" name="split-type" value="custom">
+                  <span>Özel tutarlar</span>
+                </label>
+              </div>
+              <div id="equal-options" class="participant-options"></div>
+              <div id="custom-options" class="custom-options" hidden></div>
+            </fieldset>
+            <button class="button button-primary" type="submit">Harcamayı kaydet</button>
+          </form>
+        </section>
+
+        <section class="panel" aria-labelledby="balances-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Güncel durum</p>
+              <h2 id="balances-title">Bakiyeler</h2>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="balance-table">
+              <thead>
+                <tr>
+                  <th scope="col">Üye</th>
+                  <th scope="col">Durum</th>
+                  <th scope="col">Bakiye</th>
+                </tr>
+              </thead>
+              <tbody id="balances"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="settlements-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Hesabı kapat</p>
+              <h2 id="settlements-title">Nasıl kapatılır?</h2>
+            </div>
+          </div>
+          <div id="settlements" class="settlement-list"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="expenses-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Kayıt geçmişi</p>
+              <h2 id="expenses-title">Harcamalar</h2>
+            </div>
+          </div>
+          <div id="expenses" class="expense-list"></div>
+        </section>
+      </div>
+    </main>
+    <footer>Hesap Kitap <span aria-hidden="true">·</span> Her kuruş hesabında.</footer>
+  </body>
+</html>
