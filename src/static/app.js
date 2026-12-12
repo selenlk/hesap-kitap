@@ -23,6 +23,7 @@ let groups = [];
 let members = [];
 let selectedGroupId = "";
 let noticeTimer;
+const unavailableMessage = "Sunucuya şu an ulaşılamıyor. Birkaç saniye bekleyip tekrar deneyin.";
 
 function showNotice(message) {
   clearTimeout(noticeTimer);
@@ -87,7 +88,14 @@ async function request(path, options = {}) {
       ...options.headers,
     },
   });
-  const body = response.status === 204 ? null : await response.json();
+  let body = null;
+  if (response.status !== 204) {
+    try {
+      body = await response.json();
+    } catch {
+      throw new Error(unavailableMessage);
+    }
+  }
   if (!response.ok) {
     throw new Error(errorMessage(body && body.detail));
   }
@@ -209,7 +217,7 @@ function renderSettlements(transfers) {
     row.append(element("span", "settlement-transfer", text));
     const button = element("button", "button button-secondary button-small", "Ödendi");
     button.type = "button";
-    button.addEventListener("click", () => recordSettlement(transfer));
+    button.addEventListener("click", () => recordSettlement(transfer, button));
     row.append(button);
     elements.settlements.append(row);
   });
@@ -267,7 +275,8 @@ async function loadGroups(preferredId = "") {
   await loadGroupData();
 }
 
-async function recordSettlement(transfer) {
+async function recordSettlement(transfer, button) {
+  button.disabled = true;
   try {
     await request(`/groups/${selectedGroupId}/settlements`, {
       method: "POST",
@@ -281,6 +290,8 @@ async function recordSettlement(transfer) {
     showNotice("Ödeme kaydedildi, bakiyeler güncellendi.");
   } catch (error) {
     showError(error.message);
+  } finally {
+    button.disabled = false;
   }
 }
 
@@ -339,6 +350,10 @@ document.querySelectorAll('input[name="split-type"]').forEach((radio) => {
 elements.expenseForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!selectedGroupId) {
+    return;
+  }
+  if (!elements.payer.value) {
+    showError("Ödeyeni seçin.");
     return;
   }
   try {
