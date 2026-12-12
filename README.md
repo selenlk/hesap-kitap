@@ -16,6 +16,12 @@ Ortak harcamalar (market, fatura, kira, tatil masrafı) farklı kişiler tarafı
 
 > **Durum:** Geliştirme sürüyor. Canlı adres ve ekran görüntüleri, uygulama yayınlandığında eklenecektir.
 
+## Web Arayüzü
+Uygulamayı çalıştırdıktan sonra `http://localhost:8000/` adresinden grup ve üyeleri
+yönetebilir, harcama ekleyebilir ve bakiye/hesaplaşma önerilerini görüntüleyebilirsiniz.
+Tutarları TL olarak (ör. `150,75` veya `150.75`) girin; arayüz API'ye kuruş cinsinden tam sayı
+gönderir.
+
 ## Canlı Erişim
 - **Canlı Uygulama:** _yayınlandığında eklenecek_
 - **Health Check:** _yayınlandığında eklenecek_ (`/health`)
