@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session, selectinload
 from src import logic
 from src.models import Expense, Settlement
 from src.schemas import BalanceOut, SettlementCreate, TransferOut
-from src.services.group_service import get_group
+from src.services.group_service import get_group, lock_group
 
 
 def _compute(db: Session, group_id: int) -> tuple[dict[int, int], dict[int, str]]:
@@ -56,6 +56,7 @@ def suggest_settlements(db: Session, group_id: int) -> list[TransferOut]:
 
 
 def create_settlement(db: Session, group_id: int, data: SettlementCreate) -> Settlement:
+    lock_group(db, group_id)
     balances, _ = _compute(db, group_id)
     logic.validate_settlement(balances, data.from_member_id, data.to_member_id, data.amount_cents)
     settlement = Settlement(
