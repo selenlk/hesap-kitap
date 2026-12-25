@@ -3,7 +3,7 @@
 ## Test Stratejisi
 Uygulama para hesabı yaptığı için önceliğimiz hesapların kuruşu kuruşuna doğru olmasıdır. Testler üç grupta yazılmıştır:
 
-- **Birim testleri:** `src/logic.py` içindeki saf fonksiyonları veritabanı ve HTTP olmadan dener. Kuruş artığının dağıtılması, bakiyelerin toplamının 0 olması ve borç sadeleştirme burada doğrulanır.
+- **Birim testleri:** `src/logic.py` içindeki saf fonksiyonları veritabanı ve HTTP olmadan dener. Kuruş artığının dağıtılması, bakiyelerin toplamının 0 olması ve borç sadeleştirme burada doğrulanır. Veritabanına yeniden bağlanma kodu da sahte (mock) nesnelerle test edilir.
 - **Entegrasyon testleri:** API uç noktalarına istek atar; router, servis ve veritabanı katmanlarının birlikte çalıştığını doğrular. Her test, bellekte açılan temiz bir SQLite veritabanı kullanır.
 - **Eşzamanlılık testi:** Gerçek PostgreSQL üzerinde aynı borç için 8 paralel ödeme gönderir. SQLite satır kilidini desteklemediği için PostgreSQL gerektirir.
 
@@ -13,6 +13,7 @@ Uygulama para hesabı yaptığı için önceliğimiz hesapların kuruşu kuruşu
 | `tests/test_api_expenses.py` | 13 | Harcama ekleme, listeleme ve hatalı girişler |
 | `tests/test_api_settlements.py` | 11 | Bakiye, transfer önerisi, ödeme kaydı |
 | `tests/test_api_groups.py` | 8 | Grup ve üye işlemleri |
+| `tests/test_database.py` | 4 | Veritabanı hazır değilken yeniden deneme, oturumun kapatılması |
 | `tests/test_health.py` | 3 | `/health` ve veritabanı kapalıyken davranış |
 | `tests/test_config.py` | 2 | Veritabanı adresinin doğru biçime çevrilmesi |
 | `tests/test_web.py` | 1 | Ana sayfa ve JavaScript dosyasının sunulması |
@@ -56,20 +57,13 @@ pytest --cov=src --cov-report=term-missing
 ## Test Sonuçları
 | Kontrol | Sonuç |
 | :--- | :--- |
-| Yazılan test | 77 |
-| CI (GitHub Actions, Ubuntu, Python 3.12, PostgreSQL 16) | 77 geçti, 0 kaldı |
-| Yerel (Windows, Python 3.13.3, PostgreSQL yok) | 76 geçti, 1 atlandı |
+| Yazılan test | 81 |
+| CI (GitHub Actions, Ubuntu, Python 3.12, PostgreSQL 16) | 81 geçti, 0 kaldı |
+| Yerel (Windows, Python 3.13.3, PostgreSQL yok) | 80 geçti, 1 atlandı |
 | Ruff | Hatasız (`All checks passed!`) |
-| Kod kapsamı (satır) | %96 (`src/logic.py` ve `src/services/`: %100) |
-| Tarih | 25.12.2026 |
+| Kod kapsamı (satır) | %99 (`src/logic.py`, `src/services/` ve `src/database.py`: %100) |
+| Tarih | 26.12.2026 |
 
 CI çalıştırmaları: https://github.com/selenlk/hesap-kitap/actions/workflows/ci.yml
 
 CI, `main` dalına yapılan her push'ta ve `main`'e açılan her Pull Request'te Ruff ve Pytest'i otomatik çalıştırır.
-
-## Bilinen Kısıtlar
-- **Veritabanı farkı:** Eşzamanlılık testi dışındaki API testleri SQLite ile çalışır, canlı ortam ise PostgreSQL kullanır. İleride bu testler de PostgreSQL üzerinde çalıştırılabilir.
-- **Arayüz:** Yalnızca sayfanın ve JavaScript dosyasının açıldığı test edilir. Düğme ve formlar için tarayıcı testi (ör. Playwright) yoktur.
-- **Bağlantı denemeleri:** `src/database.py` içindeki yeniden bağlanma kodu testlerle kapsanmamaktadır.
-- **Sadeleştirme:** Açgözlü (greedy) yöntem en fazla n-1 transfer üretir, ancak her durumda mutlak en az transfer sayısını garanti etmez (bkz. `docs/02_ARCHITECTURE.md`, ADR-08).
-- **Yük testi:** Çok sayıda kullanıcı veya kayıtla performans ölçülmemiştir.
