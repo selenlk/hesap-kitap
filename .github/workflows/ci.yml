@@ -9,6 +9,22 @@ on:
 jobs:
   lint-and-test:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: hesap
+          POSTGRES_PASSWORD: hesap
+          POSTGRES_DB: hesapkitap_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://hesap:hesap@localhost:5432/hesapkitap_test
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
