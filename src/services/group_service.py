@@ -26,6 +26,14 @@ def get_group(db: Session, group_id: int) -> Group:
     return group
 
 
+def lock_group(db: Session, group_id: int) -> Group:
+    """Grup satırını işlem bitene kadar kilitler; aynı gruptaki kayıtlar sırayla işlenir."""
+    group = db.scalar(select(Group).where(Group.id == group_id).with_for_update())
+    if group is None:
+        raise NotFoundError(f"Grup {group_id} bulunamadı.")
+    return group
+
+
 def add_member(db: Session, group_id: int, data: MemberCreate) -> Member:
     group = get_group(db, group_id)
     existing = {member.name.casefold() for member in group.members}

@@ -9,11 +9,11 @@ from src.errors import NotFoundError
 from src.logic import InvalidSplitError, split_equal, validate_custom_split
 from src.models import Expense, ExpenseShare
 from src.schemas import ExpenseCreate
-from src.services.group_service import get_group
+from src.services.group_service import get_group, lock_group
 
 
 def create_expense(db: Session, group_id: int, data: ExpenseCreate) -> Expense:
-    group = get_group(db, group_id)
+    group = lock_group(db, group_id)
     member_ids = {member.id for member in group.members}
 
     if data.paid_by not in member_ids:
