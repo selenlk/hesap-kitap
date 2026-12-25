@@ -1,10 +1,11 @@
 # Test ve Kalite Güvencesi Raporu
 
 ## Test Stratejisi
-Uygulama para hesabı yaptığı için önceliğimiz hesapların kuruşu kuruşuna doğru olmasıdır. Testler iki seviyede yazılmıştır:
+Uygulama para hesabı yaptığı için önceliğimiz hesapların kuruşu kuruşuna doğru olmasıdır. Testler üç grupta yazılmıştır:
 
 - **Birim testleri:** `src/logic.py` içindeki saf fonksiyonları veritabanı ve HTTP olmadan dener. Kuruş artığının dağıtılması, bakiyelerin toplamının 0 olması ve borç sadeleştirme burada doğrulanır.
-- **Entegrasyon testleri:** API uç noktalarına gerçek istek atar; router, servis ve veritabanı katmanlarının birlikte çalıştığını doğrular. Her test, bellekte açılan temiz bir SQLite veritabanı kullanır.
+- **Entegrasyon testleri:** API uç noktalarına istek atar; router, servis ve veritabanı katmanlarının birlikte çalıştığını doğrular. Her test, bellekte açılan temiz bir SQLite veritabanı kullanır.
+- **Eşzamanlılık testi:** Gerçek PostgreSQL üzerinde aynı borç için 8 paralel ödeme gönderir. SQLite satır kilidini desteklemediği için PostgreSQL gerektirir.
 
 | Dosya | Test sayısı | Neyi doğruluyor |
 | :--- | :---: | :--- |
@@ -15,6 +16,7 @@ Uygulama para hesabı yaptığı için önceliğimiz hesapların kuruşu kuruşu
 | `tests/test_health.py` | 3 | `/health` ve veritabanı kapalıyken davranış |
 | `tests/test_config.py` | 2 | Veritabanı adresinin doğru biçime çevrilmesi |
 | `tests/test_web.py` | 1 | Ana sayfa ve JavaScript dosyasının sunulması |
+| `tests/test_concurrency.py` | 1 | Aynı anda gelen ödemelerden yalnızca birinin kabul edilmesi |
 
 Kritik kurallar ve testleri:
 
@@ -26,9 +28,15 @@ Kritik kurallar ve testleri:
 | Ödeyen gruba üye değil | `422` | `test_payer_not_in_group_is_422` |
 | Olmayan grup | `404` | `test_get_missing_group_is_404` |
 | Borçtan fazla ödeme | `409` | `test_settlement_exceeding_debt_is_409` |
+| Aynı borca 8 paralel ödeme | 1 istek `201`, 7 istek `409` | `test_parallel_settlements_accept_only_one` |
 | Öneriler uygulanınca bakiyeler | Herkes 0 | `test_simplify_random_groups_always_settle_to_zero` |
 
 Son test, 2-8 kişilik 300 rastgele grup üretir; bakiyelerin toplamının 0 olduğunu ve en fazla n-1 transfer önerildiğini de kontrol eder.
+
+### Eşzamanlı ödeme hatası ve düzeltmesi
+İlk sürümde ödeme eklenirken önce bakiye okunuyor, borcun aşılmadığı kontrol ediliyor, sonra kayıt yapılıyordu. Aynı anda gelen istekler aynı bakiyeyi gördüğü için aynı borca birden fazla ödeme kaydedilebiliyordu. Test, düzeltmeden önceki kodda başarısız oldu ve hatayı gösterdi.
+
+Harcama ve ödeme eklenirken grup satırı artık `SELECT ... FOR UPDATE` ile kilitlenir; aynı gruptaki işlemler sırayla çalışır. Test, isteklerin kesin çakışması için kontrol ile kayıt arasına 0,2 saniyelik bekleme ekler.
 
 ## Çalıştırma Komutları
 ```bash
@@ -36,6 +44,8 @@ pip install -r requirements-dev.txt
 ruff check .
 pytest -v
 ```
+
+Eşzamanlılık testi yalnızca `TEST_DATABASE_URL` ortam değişkeni bir PostgreSQL adresi gösteriyorsa çalışır, yoksa atlanır. CI'da bu değişken tanımlıdır.
 
 Kod kapsamını ölçmek için:
 ```bash
@@ -46,20 +56,19 @@ pytest --cov=src --cov-report=term-missing
 ## Test Sonuçları
 | Kontrol | Sonuç |
 | :--- | :--- |
-| Yazılan test | 76 |
-| Geçen / kalan | 76 / 0 |
+| Yazılan test | 77 |
+| CI (GitHub Actions, Ubuntu, Python 3.12, PostgreSQL 16) | 77 geçti, 0 kaldı |
+| Yerel (Windows, Python 3.13.3, PostgreSQL yok) | 76 geçti, 1 atlandı |
 | Ruff | Hatasız (`All checks passed!`) |
-| Kod kapsamı (satır) | %96 (`src/logic.py`: %100) |
-| Yerel ortam | Windows, Python 3.13.3, pytest 9.2.0 (25.12.2026) |
-| CI | GitHub Actions, Ubuntu, Python 3.12: başarılı |
+| Kod kapsamı (satır) | %96 (`src/logic.py` ve `src/services/`: %100) |
+| Tarih | 25.12.2026 |
 
-`main` dalının CI çalıştırması: https://github.com/selenlk/hesap-kitap/actions/runs/48969312536
+CI çalıştırmaları: https://github.com/selenlk/hesap-kitap/actions/workflows/ci.yml
 
 CI, `main` dalına yapılan her push'ta ve `main`'e açılan her Pull Request'te Ruff ve Pytest'i otomatik çalıştırır.
 
 ## Bilinen Kısıtlar
-- **Veritabanı farkı:** Otomatik testler SQLite ile çalışır, canlı ortam ise PostgreSQL kullanır. CI'a PostgreSQL ile çalışan testler eklenmelidir.
-- **Eşzamanlı ödemeler:** Aynı borç için aynı anda gelen iki ödeme isteği otomatik testlerde denenmemektedir. Bakiye kontrolü ile kayıt arasında kilit olmadığından fazla ödeme kaydedilme riski vardır.
+- **Veritabanı farkı:** Eşzamanlılık testi dışındaki API testleri SQLite ile çalışır, canlı ortam ise PostgreSQL kullanır. İleride bu testler de PostgreSQL üzerinde çalıştırılabilir.
 - **Arayüz:** Yalnızca sayfanın ve JavaScript dosyasının açıldığı test edilir. Düğme ve formlar için tarayıcı testi (ör. Playwright) yoktur.
 - **Bağlantı denemeleri:** `src/database.py` içindeki yeniden bağlanma kodu testlerle kapsanmamaktadır.
 - **Sadeleştirme:** Açgözlü (greedy) yöntem en fazla n-1 transfer üretir, ancak her durumda mutlak en az transfer sayısını garanti etmez (bkz. `docs/02_ARCHITECTURE.md`, ADR-08).
