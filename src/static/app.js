@@ -21,7 +21,6 @@ const elements = {
   summaryMembers: document.querySelector("#summary-members"),
   summaryTransfers: document.querySelector("#summary-transfers"),
   expenseCount: document.querySelector("#expense-count"),
-  todayLabel: document.querySelector("#today-label"),
 };
 
 let groups = [];
@@ -84,6 +83,8 @@ function errorMessage(detail) {
   }
   return "İşlem tamamlanamadı. Lütfen tekrar deneyin.";
 }
+
+
 
 async function request(path, options = {}) {
   const response = await fetch(path, {
@@ -422,11 +423,5 @@ elements.expenseForm.addEventListener("submit", async (event) => {
     showError(error.message);
   }
 });
-
-elements.todayLabel.textContent = new Intl.DateTimeFormat("tr-TR", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-}).format(new Date());
 
 loadGroups().catch((error) => showError(error.message));
