@@ -14,7 +14,7 @@ Ortak harcamalar (market, fatura, kira, tatil masrafı) farklı kişiler tarafı
 - Borç sadeleştirme önerisi ve ödeme kaydı
 - Hatalı veri girişinde net hata mesajları (`422`, `404`, `409`)
 
-> **Durum:** Geliştirme sürüyor. Canlı adres ve ekran görüntüleri, uygulama yayınlandığında eklenecektir.
+> **Durum:** MVP canlıya alınmıştır ve test ortamında çalışmaktadır.
 
 ## Web Arayüzü
 Uygulamayı çalıştırdıktan sonra `http://localhost:8000/` adresinden grup ve üyeleri
@@ -23,8 +23,8 @@ Tutarları TL olarak (ör. `150,75` veya `150.75`) girin; arayüz API'ye kuruş 
 gönderir.
 
 ## Canlı Erişim
-- **Canlı Uygulama:** _yayınlandığında eklenecek_
-- **Health Check:** _yayınlandığında eklenecek_ (`/health`)
+- **Canlı Uygulama:** https://hesap-kitap-elrm.onrender.com
+- **Health Check:** https://hesap-kitap-elrm.onrender.com/health
 
 > Ücretsiz bulut platformlarında uygulama bir süre kullanılmayınca uyku moduna geçebilir, ilk açılış 30-60 saniye sürebilir.
 
@@ -78,8 +78,8 @@ AGENTS.md   YZ kodlama asistanı kuralları
 | Ad Soyad | GitHub | Rol |
 | :--- | :--- | :--- |
 | Selen Ülke | [@selenlk](https://github.com/selenlk) | Backend, Algoritma, Veritabanı & Deploy |
-| _Ad Soyad_ | _@kullanici-adi_ | Test, CI/CD & Kalite |
-| _Ad Soyad_ | _@kullanici-adi_ | Arayüz, Doküman & Demo |
+| Berna İşlek | [@Bernaik](https://github.com/Bernaik) | Test, CI/CD & Kalite |
+| Nimet Sude Aksoy | [@nimetsudeaksoy](https://github.com/nimetsudeaksoy) | Arayüz, Doküman & Demo |
 
 ## Lisans
 Bu proje bir ders projesi olarak geliştirilmiştir.

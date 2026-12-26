@@ -67,3 +67,17 @@ pytest --cov=src --cov-report=term-missing
 CI çalıştırmaları: https://github.com/selenlk/hesap-kitap/actions/workflows/ci.yml
 
 CI, `main` dalına yapılan her push'ta ve `main`'e açılan her Pull Request'te Ruff ve Pytest'i otomatik çalıştırır.
+
+## Bilinen Kısıtlar
+
+- Borç sadeleştirme `greedy` algoritmasını kullanır; küçük gruplar için pratik ve test
+  edilmiş olsa da her durumda teorik olarak mümkün olan mutlak en az transfer sayısını
+  garanti etmez.
+- PostgreSQL eşzamanlılık testi yalnızca `TEST_DATABASE_URL` tanımlı olduğunda çalışır.
+  PostgreSQL olmayan yerel ortamda test atlanır; CI'da PostgreSQL 16 servisi ile
+  çalıştırılır.
+- Uygulama MVP kapsamındaki kimlik doğrulama, çoklu para birimi, bildirim ve mobil
+  uygulama özelliklerini içermez.
+- Yerel testler SQLite kullanırken CI ve eşzamanlılık testi PostgreSQL kullanır.
+  SQLAlchemy ve migration yapısı iki veritabanı davranışının temel farklarını
+  minimize etse de platformlara özgü bütün davranışlar bu kapsamda doğrulanmamıştır.
