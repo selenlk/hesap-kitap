@@ -1,9 +1,9 @@
 {
-  "project_name": "Hesap Kitap - Ortak Gider Bölüşme ve Borç Sadeleştirme",
+  "project_name": "Hesap Kitap - Ortak Gider Bölüşme ve Borç Sadeleştirme Uygulaması",
   "live_url": "https://hesap-kitap-elrm.onrender.com",
   "health_endpoint": "https://hesap-kitap-elrm.onrender.com/health",
   "repo_url": "https://github.com/selenlk/hesap-kitap",
-  "ci_run_url": "https://github.com/selenlk/hesap-kitap/actions/runs/51971228497",
+  "ci_run_url": "",
   "demo_video_url": "",
   "demo_timestamps": {
     "live_product_walkthrough": "",
@@ -11,13 +11,22 @@
     "ci_cd_and_ai_workflow": ""
   },
   "tech_stack": [
+    "Python",
     "FastAPI",
+    "SQLAlchemy",
     "PostgreSQL",
+    "HTML/CSS/JavaScript",
+    "Pytest",
+    "Ruff",
     "Docker",
-    "GitHub Actions"
+    "GitHub Actions",
+    "Render",
+    "Neon"
   ],
   "ai_tools_used": [
-    "GitHub Copilot"
+    "Claude",
+    "GitHub Copilot",
+    "ChatGPT"
   ],
   "team_members": [
     {
@@ -27,15 +36,15 @@
       "role": "Backend, Algoritma, Veritabanı & Deploy"
     },
     {
-      "name": "Berna İşlek",
-      "student_id": "242802009",
-      "github_username": "Bernaik",
-      "role": "Test, CI/CD & Kalite"
-    },
-    {
       "name": "Nimet Sude Aksoy",
       "student_id": "242802017",
       "github_username": "nimetsudeaksoy",
+      "role": "Test, CI/CD & Kalite"
+    },
+    {
+      "name": "Berna İşlek",
+      "student_id": "242802009",
+      "github_username": "Bernaik",
       "role": "Arayüz, Doküman & Demo"
     }
   ]
