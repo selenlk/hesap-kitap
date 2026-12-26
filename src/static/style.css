@@ -403,6 +403,9 @@ input::placeholder {
 }
 
 .notice {
+  position: sticky;
+  top: 12px;
+  z-index: 10;
   margin: 0 0 14px;
   padding: 12px 15px;
   border: 1px solid #b9dfc6;
