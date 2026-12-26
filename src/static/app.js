@@ -17,6 +17,11 @@ const elements = {
   balances: document.querySelector("#balances"),
   settlements: document.querySelector("#settlements"),
   expenses: document.querySelector("#expenses"),
+  summaryExpenses: document.querySelector("#summary-expenses"),
+  summaryMembers: document.querySelector("#summary-members"),
+  summaryTransfers: document.querySelector("#summary-transfers"),
+  expenseCount: document.querySelector("#expense-count"),
+  todayLabel: document.querySelector("#today-label"),
 };
 
 let groups = [];
@@ -121,6 +126,16 @@ function memberById(id) {
   return members.find((member) => member.id === id);
 }
 
+function memberInitials(name) {
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toLocaleUpperCase("tr-TR");
+}
+
 function renderGroups() {
   const previous = selectedGroupId;
   elements.groupSelect.replaceChildren(new Option("Grup seçin", ""));
@@ -144,7 +159,12 @@ function renderMembers() {
   }
 
   members.forEach((member) => {
-    elements.memberList.append(element("li", "member-chip", member.name));
+    const chip = element("li", "member-chip");
+    chip.append(
+      element("span", "member-avatar", memberInitials(member.name)),
+      element("span", "", member.name),
+    );
+    elements.memberList.append(chip);
     elements.payer.add(new Option(member.name, String(member.id)));
 
     const equalLabel = element("label", "check-row");
@@ -225,6 +245,7 @@ function renderSettlements(transfers) {
 
 function renderExpenses(expenses) {
   elements.expenses.replaceChildren();
+  elements.expenseCount.textContent = `${expenses.length} kayıt`;
   if (expenses.length === 0) {
     emptyMessage(elements.expenses, "Henüz harcama eklenmedi.");
     return;
@@ -232,14 +253,17 @@ function renderExpenses(expenses) {
   [...expenses].reverse().forEach((expense) => {
     const payer = memberById(expense.paid_by);
     const row = element("div", "expense-row");
-    const details = element("div");
+    const main = element("div", "expense-main");
+    const icon = element("span", "expense-icon", "₺");
+    const details = element("div", "expense-details");
     details.append(element("div", "expense-description", expense.description));
     details.append(element(
       "div",
       "expense-meta",
       `${payer ? payer.name : "Bilinmeyen üye"} ödedi · ${expense.expense_date}`,
     ));
-    row.append(details, element("span", "expense-amount", formatCents(expense.amount_cents)));
+    main.append(icon, details);
+    row.append(main, element("span", "expense-amount", formatCents(expense.amount_cents)));
     elements.expenses.append(row);
   });
 }
@@ -261,6 +285,13 @@ async function loadGroupData() {
   renderExpenses(expenseData);
   renderBalances(balanceData);
   renderSettlements(settlementData);
+  const totalExpenses = expenseData.reduce(
+    (total, expense) => total + expense.amount_cents,
+    0,
+  );
+  elements.summaryExpenses.textContent = formatCents(totalExpenses);
+  elements.summaryMembers.textContent = String(memberData.length);
+  elements.summaryTransfers.textContent = String(settlementData.length);
 }
 
 async function loadGroups(preferredId = "") {
@@ -391,5 +422,11 @@ elements.expenseForm.addEventListener("submit", async (event) => {
     showError(error.message);
   }
 });
+
+elements.todayLabel.textContent = new Intl.DateTimeFormat("tr-TR", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+}).format(new Date());
 
 loadGroups().catch((error) => showError(error.message));

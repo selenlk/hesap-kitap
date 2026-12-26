@@ -14,6 +14,8 @@ Ortak harcamalar (market, fatura, kira, tatil masrafı) farklı kişiler tarafı
 - Borç sadeleştirme önerisi ve ödeme kaydı
 - Hatalı veri girişinde net hata mesajları (`422`, `404`, `409`)
 
+> **Durum:** MVP canlıya alınmıştır ve test ortamında çalışmaktadır.
+
 ## Canlı Erişim
 - **Canlı Uygulama:** https://hesap-kitap-elrm.onrender.com
 - **Health Check:** https://hesap-kitap-elrm.onrender.com/health
@@ -94,8 +96,8 @@ AGENTS.md   YZ kodlama asistanı kuralları
 | Ad Soyad | GitHub | Rol |
 | :--- | :--- | :--- |
 | Selen Ülke | [@selenlk](https://github.com/selenlk) | Backend, Algoritma, Veritabanı & Deploy |
-| Nimet Sude Aksoy | [@nimetsudeaksoy](https://github.com/nimetsudeaksoy) | Test, CI/CD & Kalite |
-| Berna İşlek | [@Bernaik](https://github.com/Bernaik) | Arayüz, Doküman & Demo |
+| Berna İşlek | [@Bernaik](https://github.com/Bernaik) | Test, CI/CD & Kalite |
+| Nimet Sude Aksoy | [@nimetsudeaksoy](https://github.com/nimetsudeaksoy) | Arayüz, Doküman & Demo |
 
 ## Lisans
 Bu proje bir ders projesi olarak geliştirilmiştir.
