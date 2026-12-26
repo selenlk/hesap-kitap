@@ -21,8 +21,6 @@ const elements = {
   summaryMembers: document.querySelector("#summary-members"),
   summaryTransfers: document.querySelector("#summary-transfers"),
   expenseCount: document.querySelector("#expense-count"),
-  todayLabel: document.querySelector("#today-label"),
-  connectionStatus: document.querySelector("#connection-status"),
 };
 
 let groups = [];
@@ -86,19 +84,7 @@ function errorMessage(detail) {
   return "İşlem tamamlanamadı. Lütfen tekrar deneyin.";
 }
 
-async function updateConnectionStatus() {
-  try {
-    const response = await fetch("/health");
-    const healthy = response.ok;
-    elements.connectionStatus.classList.toggle("connection-status-offline", !healthy);
-    elements.connectionStatus.lastChild.textContent = healthy
-      ? " Bağlantı aktif"
-      : " Bağlantı bekleniyor";
-  } catch {
-    elements.connectionStatus.classList.add("connection-status-offline");
-    elements.connectionStatus.lastChild.textContent = " Bağlantı bekleniyor";
-  }
-}
+
 
 async function request(path, options = {}) {
   const response = await fetch(path, {
@@ -438,12 +424,4 @@ elements.expenseForm.addEventListener("submit", async (event) => {
   }
 });
 
-elements.todayLabel.textContent = new Intl.DateTimeFormat("tr-TR", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-}).format(new Date());
-
-updateConnectionStatus();
-setInterval(updateConnectionStatus, 30000);
 loadGroups().catch((error) => showError(error.message));
