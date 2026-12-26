@@ -5,7 +5,7 @@
 Ev arkadaşları ve seyahat grupları için **gider bölüşme ve borç sadeleştirme** uygulaması.
 
 ## Proje Özeti
-Ortak harcamalar (market, fatura, kira, tatil masrafı) farklı kişiler tarafından ödenir ve kimin kime ne kadar borçlu olduğu çoğu zaman karışır. Hesap Kitap, harcamaları kaydeder, her üyenin net bakiyesini kuruş hassasiyetiyle hesaplar ve borçları **en az sayıda transferle** kapatmayı önerir.
+Ortak harcamalar (market, fatura, kira, tatil masrafı) farklı kişiler tarafından ödenir ve kimin kime ne kadar borçlu olduğu çoğu zaman karışır. Hesap Kitap, harcamaları kaydeder, her üyenin net bakiyesini kuruş hassasiyetiyle hesaplar ve borçları **az sayıda transferle** (n kişilik grupta en fazla n-1) kapatmayı önerir.
 
 **Öne çıkan özellikler**
 - Grup oluşturma ve üye ekleme
@@ -16,17 +16,34 @@ Ortak harcamalar (market, fatura, kira, tatil masrafı) farklı kişiler tarafı
 
 > **Durum:** MVP canlıya alınmıştır ve test ortamında çalışmaktadır.
 
-## Web Arayüzü
-Uygulamayı çalıştırdıktan sonra `http://localhost:8000/` adresinden grup ve üyeleri
-yönetebilir, harcama ekleyebilir ve bakiye/hesaplaşma önerilerini görüntüleyebilirsiniz.
-Tutarları TL olarak (ör. `150,75` veya `150.75`) girin; arayüz API'ye kuruş cinsinden tam sayı
-gönderir.
-
 ## Canlı Erişim
 - **Canlı Uygulama:** https://hesap-kitap-elrm.onrender.com
 - **Health Check:** https://hesap-kitap-elrm.onrender.com/health
 
 > Ücretsiz bulut platformlarında uygulama bir süre kullanılmayınca uyku moduna geçebilir, ilk açılış 30-60 saniye sürebilir.
+
+## Ekran Görüntüleri
+**Harcama ekleme**
+
+<img width="740" height="596" alt="Ekran Resmi 2026-12-26 19 16 12" src="https://github.com/user-attachments/assets/d1e33f91-fbaf-4ea4-9ec0-563f55488be4" />
+
+
+
+**Güncel bakiyeler**
+
+<img width="740" height="290" alt="Ekran Resmi 2026-12-26 19 16 17" src="https://github.com/user-attachments/assets/1cbc29a4-a996-4923-bb21-a43db38efc9a" />
+
+**Hesap kapatma önerisi**
+
+<img width="737" height="234" alt="Ekran Resmi 2026-12-26 19 16 23" src="https://github.com/user-attachments/assets/def7b6cb-2a34-4e02-bd6d-87597f89f094" />
+
+
+
+## Web Arayüzü
+Canlı adresten veya uygulamayı çalıştırdıktan sonra `http://localhost:8000/` adresinden grup ve
+üyeleri yönetebilir, harcama ekleyebilir ve bakiye/hesaplaşma önerilerini görüntüleyebilirsiniz.
+Tutarları TL olarak (ör. `150,75` veya `150.75`) girin; arayüz API'ye kuruş cinsinden tam sayı
+gönderir.
 
 ## Teknolojiler
 Python 3.12 · FastAPI · SQLAlchemy · Pydantic · PostgreSQL · HTML/CSS/JavaScript · Pytest · Ruff · Docker · GitHub Actions
@@ -51,13 +68,14 @@ uvicorn src.main:app --reload
 
 ## Testler ve Kod Kalitesi
 ```bash
+pip install -r requirements-dev.txt
 ruff check .
 pytest
 ```
-Aynı komutlar her push ve Pull Request'te GitHub Actions ile otomatik çalışır.
+`main` dalına yapılan her push'ta ve açılan her Pull Request'te GitHub Actions ile otomatik çalışır. Ayrıntılar: [Test Raporu](docs/04_TEST_REPORT.md)
 
 ## API Dokümantasyonu
-Uygulama çalışırken etkileşimli API dokümanı: `http://localhost:8000/docs`
+Etkileşimli API dokümanı: https://hesap-kitap-elrm.onrender.com/docs (yerelde `http://localhost:8000/docs`)
 Uç noktaların özeti `docs/02_ARCHITECTURE.md` içindedir.
 
 ## Proje Yapısı
