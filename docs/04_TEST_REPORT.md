@@ -59,10 +59,10 @@ pytest --cov=src --cov-report=term-missing
 | :--- | :--- |
 | Yazılan test | 81 |
 | CI (GitHub Actions, Ubuntu, Python 3.12, PostgreSQL 16) | 81 geçti, 0 kaldı |
-| Yerel (Windows, Python 3.13.3, PostgreSQL yok) | 80 geçti, 1 atlandı |
+| Yerel (Windows, Python 3.14.4, PostgreSQL yok) | 80 geçti, 1 atlandı |
 | Ruff | Hatasız (`All checks passed!`) |
 | Kod kapsamı (satır) | %99 (`src/logic.py`, `src/services/` ve `src/database.py`: %100) |
-| Tarih | 26.12.2026 |
+| Tarih | 30.12.2026 |
 
 CI çalıştırmaları: https://github.com/selenlk/hesap-kitap/actions/workflows/ci.yml
 
