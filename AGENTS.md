@@ -62,7 +62,7 @@ Bunlar geçmeden iş bitmiş sayılmaz. CI aynı komutları çalıştırır.
 - `main` dalına doğrudan push yok. Her iş için `feature/...`, `docs/...` veya `fix/...` dalı aç, Pull Request ile birleştir.
 - Commit mesajları: `feat:`, `fix:`, `test:`, `docs:`, `chore:`, `ci:` önekleriyle başlar. Örnek: `feat: add equal split with remainder distribution`.
 - PR açıklamasında ilgili issue'yu belirt (`Closes #N`).
-- Klasör sahipliği: `src/` ana kod (Backend), `tests/` ve `.github/` (Test/CI), `src/templates`, `src/static`, `docs/01`, `README.md` (Arayüz/Doküman).
-
+- Klasör sahipliği: `src/` ana kod (Backend), `tests/` ve `.github/` (Test/CI), `src/static`, `docs/01`, `README.md` (Arayüz/Doküman).
+  
 ## Emin Değilsen
 Varsayım yapma, `docs/` altındaki belgelere bak. Çelişki varsa PRD ve mimari dokümanı esas al ve değişiklik önerisini PR açıklamasında yaz.
