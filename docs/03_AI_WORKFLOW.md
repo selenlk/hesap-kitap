@@ -8,6 +8,8 @@ Python ve JavaScript testleri yazarken; hata düzeltmelerinde; CI/CD yapılandı
 oluşturulmasında; PR, dokümantasyon ve hata raporlarının hazırlanmasında yardımcı
 olmuştur.
 
+Ekip üyeleri GitHub Copilot'a ek olarak Claude ve ChatGPT'yi de kullanmıştır. Claude ve ChatGPT ağırlıklı olarak mimari/doküman taslakları ve hata analizi için, GitHub Copilot ise kod ve test yazımı için kullanılmıştır.
+
 Proje kurulurken Copilot'a kökteki `AGENTS.md`, `docs/01_PRD.md` ve
 `docs/02_ARCHITECTURE.md` dosyaları bağlam olarak verilmiş; üretilen kodların kuruş
 tutarlılığı, HTTP hata kodları, katmanlı mimari ve test gereksinimleriyle uyumlu olması
