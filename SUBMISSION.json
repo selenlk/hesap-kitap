@@ -3,7 +3,7 @@
   "live_url": "https://hesap-kitap-elrm.onrender.com",
   "health_endpoint": "https://hesap-kitap-elrm.onrender.com/health",
   "repo_url": "https://github.com/selenlk/hesap-kitap",
-  "ci_run_url": "",
+  "ci_run_url": "https://github.com/selenlk/hesap-kitap/actions/runs/51984682264",
   "demo_video_url": "",
   "demo_timestamps": {
     "live_product_walkthrough": "",
