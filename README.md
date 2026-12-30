@@ -96,8 +96,8 @@ AGENTS.md   YZ kodlama asistanı kuralları
 | Ad Soyad | GitHub | Rol |
 | :--- | :--- | :--- |
 | Selen Ülke | [@selenlk](https://github.com/selenlk) | Backend, Algoritma, Veritabanı & Deploy |
-| Berna İşlek | [@Bernaik](https://github.com/Bernaik) | Test, CI/CD & Kalite |
-| Nimet Sude Aksoy | [@nimetsudeaksoy](https://github.com/nimetsudeaksoy) | Arayüz, Doküman & Demo |
+| Nimet Sude Aksoy | [@nimetsudeaksoy](https://github.com/nimetsudeaksoy) | Test, CI/CD & Kalite |
+| Berna İşlek | [@Bernaik](https://github.com/Bernaik) | Arayüz, Doküman & Demo |
 
 ## Lisans
 Bu proje bir ders projesi olarak geliştirilmiştir.
