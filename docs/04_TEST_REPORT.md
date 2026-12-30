@@ -78,6 +78,4 @@ CI, `main` dalına yapılan her push'ta ve `main`'e açılan her Pull Request'te
   çalıştırılır.
 - Uygulama MVP kapsamındaki kimlik doğrulama, çoklu para birimi, bildirim ve mobil
   uygulama özelliklerini içermez.
-- Yerel testler SQLite kullanırken CI ve eşzamanlılık testi PostgreSQL kullanır.
-  SQLAlchemy ve migration yapısı iki veritabanı davranışının temel farklarını
-  minimize etse de platformlara özgü bütün davranışlar bu kapsamda doğrulanmamıştır.
+- Yerel testler SQLite, CI ve eşzamanlılık testi PostgreSQL kullanır; iki veritabanının davranış farkları (ör. satır kilitleme) yalnızca PostgreSQL'de test edilir
